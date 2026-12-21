@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mis décimos · Navidad 2026</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14532f">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f1;--card:#fff;--ink:#17251c;--mut:#566459;--line:#cfd9cf;--verde:#14532f;--sobre:#fff;--oro:#fbe7a8;--oroink:#4a3500;--mal:#a12a1c}
+@media(prefers-color-scheme:dark){:root{--bg:#101812;--card:#19241c;--ink:#e9f0e8;--mut:#a3b3a6;--line:#33443a;--verde:#8fd3a5;--sobre:#0c1a11;--oro:#4b3a0b;--oroink:#ffe59a;--mal:#ff9d8d}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;line-height:1.2;margin:0 0 4px}h2{font-size:1.1rem;margin:32px 0 8px}
+p{margin:0 0 8px}.mut{color:var(--mut);font-size:.9rem}.mal{color:var(--mal)}
+.num{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.06em}
+#total{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+#total strong{display:block;font-size:2.2rem;line-height:1.15;font-variant-numeric:tabular-nums}
+#total.gana{background:var(--oro);color:var(--oroink);border-color:transparent}#total.gana .mut{color:inherit}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}form .ancho{grid-column:1/-1}
+label{display:block;font-size:.9rem;font-weight:600}
+input,textarea{width:100%;margin-top:4px;padding:11px 12px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--mut);border-radius:8px}
+#n{font-size:1.4rem;padding:6px 12px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--verde);background:transparent;color:var(--verde);cursor:pointer}
+button.pri{background:var(--verde);color:var(--sobre)}
+:focus-visible{outline:3px solid #d99a00;outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+ul{list-style:none;margin:0;padding:0}
+#lista li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 8px 12px 16px;margin-bottom:8px}
+#lista li.gana{background:var(--oro);color:var(--oroink);border-color:transparent}#lista li.gana .mut,#lista li.gana button{color:inherit}
+#lista .num{font-size:1.8rem;line-height:1.2}.info{flex:1;min-width:90px;overflow-wrap:anywhere}.res{text-align:right;font-weight:600}
+.borrar{border:0;padding:8px;min-width:44px;font-weight:400}.pie{flex-basis:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.9rem}
+#principales li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;padding:10px 0;font-weight:600}
+#ensayo{background:var(--verde);color:var(--sobre);padding:10px 16px;text-align:center}#ensayo button{color:inherit;border-color:currentColor;margin-left:8px}
+</style></head><body>
+<div id="ensayo" hidden>Ensayo con el sorteo de 2025. Estos premios no son reales. <button id="salir">Salir</button></div>
+<main>
+<h1>Mis décimos de Navidad</h1>
+<p id="estado" role="status">Consultando resultados…</p><p id="fresco" class="mut"></p>
+<section id="total" aria-live="polite"><span id="tt">Llevas ganado</span><strong id="tb">0 €</strong><span id="td" class="mut"></span></section>
+<div class="fila"><button id="avisos" class="pri">Activar avisos</button><button id="ya">Comprobar ahora</button></div>
+<p id="avtxt" class="mut">Deja esta página abierta durante el sorteo: si la cierras, no puede avisarte.</p>
+
+<h2>Añadir décimo</h2>
+<form id="f" autocomplete="off">
+<label>Número<input id="n" class="num" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="Cinco cifras, con los ceros delante" placeholder="00000" required></label>
+<label>Cantidad jugada (€)<input id="e" inputmode="decimal" value="20" required></label>
+<label class="ancho">Nota (opcional)<input id="t" maxlength="60" placeholder="Trabajo, bar, a medias con…"></label>
+<button class="pri ancho">Añadir</button></form>
+<p id="err" class="mal" role="alert"></p>
+<details><summary>Añadir varios de golpe o pasarlos a otro dispositivo</summary>
+<label>Uno por línea: número, cantidad y nota<textarea id="varios" rows="5" placeholder="12345 20 Trabajo&#10;00789 2,50 Peña del bar"></textarea></label>
+<div class="fila"><button id="pegar">Añadir la lista</button><button id="copiar">Copiar mis décimos</button></div><p id="cop" class="mut" role="status"></p></details>
+
+<h2 id="hl">Tus números</h2><ul id="lista"></ul>
+<h2>Premios principales</h2><ul id="principales"></ul>
+<h2>Sobre los datos</h2>
+<p class="mut">Los resultados salen de RTVE a través del proyecto NumerosLoteriaNavidad y pueden tardar varios minutos. Para cobrar solo vale la lista oficial: confirma cualquier premio en <a href="https://www.loteriasyapuestas.es" style="color:inherit">loteriasyapuestas.es</a>. Tus números se guardan solo en este navegador.</p>
+<div class="fila"><button id="probar">Ensayar con el sorteo de 2025</button></div>
+</main>
+<script src="premios.js"></script>
+<script>
+const P = Premios, $ = id => document.getElementById(id), ANIO = 2026, INICIO = Date.parse('2026-12-22T09:00:00+01:00');
+const RAW = 'https://raw.githubusercontent.com/pclemente/NumerosLoteriaNavidad/';
+const VIVO = ['https://api-loteria.pabloclementeperez.com/output/', RAW + 'main/output/'];
+const E2025 = ['0d996490caf9ebbc309942754f9abfe783cd5e1c'].map(s => RAW + s + '/output/');
+const eur = v => v.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: v % 1 ? 2 : 0 });
+const hora = t => new Date(t).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+function leer(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }
+function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true } catch { return false } }
+let decimos = leer('decimos26', []), avisado = leer('avisado26', {}), datos = null, fallo = false, ultima = 0, ensayo = false, ocupado = false, audio, sw;
+
+async function json(u) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+  try { const r = await fetch(u, { cache: 'no-cache', signal: c.signal }); if (!r.ok) throw Error(r.status); return await r.json() } finally { clearTimeout(t) }
+}
+async function traer(bases, anio) {
+  const rs = (await Promise.all(bases.map(b => json(b + 'LoteriaNavidadResumen.json').then(r => ({ b, r }), () => null)))).filter(Boolean);
+  if (!rs.length) throw Error('sin conexión');
+  // Antes del sorteo el servicio sigue publicando 2025: esos datos no se usan.
+  const ok = rs.filter(x => !anio || Number(x.r.year) === anio).sort((a, b) => b.r.timestamp - a.r.timestamp);
+  let err;
+  for (const { b, r } of ok) try {
+    const l = await json(b + 'LoteriaNavidad.json');
+    if (anio && Number(l.year) !== anio) throw Error('año distinto');
+    return { r, l, completa: P.completa(r, l), pedrea: P.pedreaContada(r, l) };
+  } catch (e) { err = e }
+  if (err) throw err;
+  return null;
+}
+async function actualizar() {
+  if (ocupado) return; ocupado = true; const modo = ensayo;
+  try {
+    const d = await traer(modo ? E2025 : VIVO, modo ? 0 : ANIO);
+    if (modo === ensayo) { datos = d; fallo = false; ultima = Date.now() }
+  } catch { if (modo === ensayo) fallo = true }
+  ocupado = false;
+  if (modo !== ensayo) return actualizar();
+  pintar(); avisar();
+}
+const premio = d => datos ? P.comprobar(d.n, datos.r, datos.l) : { total: 0, partes: [] };
+function avisar() {
+  if (ensayo || !datos) return;
+  for (const d of decimos) {
+    const p = premio(d);
+    if (p.total > (avisado[d.id] || 0)) {
+      avisado[d.id] = p.total;
+      notificar(`¡Premio! ${d.n}: ${eur(P.bruto(p.total, d.e))}`, p.partes.map(x => x[0]).join(' + ') + (d.t ? ' · ' + d.t : ''), d.id);
+    }
+  }
+  guardar('avisado26', avisado);
+}
+function sonar() {
+  if (!audio) return;
+  [523, 659, 784, 1047].forEach((f, i) => { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .16;
+    o.frequency.value = f; g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + .5); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .5) });
+}
+function notificar(titulo, body, tag) {
+  sonar(); navigator.vibrate?.([200, 100, 200]);
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const o = { body, tag, icon: 'icon.png', requireInteraction: true };
+  if (sw) sw.showNotification(titulo, o).catch(() => {}); else try { new Notification(titulo, o) } catch {}
+}
+let luz; async function despierta() { try { if (audio && document.visibilityState === 'visible') luz = await navigator.wakeLock.request('screen') } catch {} }
+const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n };
+
+function pintar() {
+  const sal = datos ? P.principalesSalidos(datos.r) : 0, ya = Date.now() >= INICIO;
+  $('ensayo').hidden = !ensayo; $('probar').hidden = ensayo;
+  $('estado').textContent = !datos ? (fallo && !ultima ? 'No se han podido leer los resultados. Se vuelve a intentar cada minuto.'
+      : ya ? 'El sorteo ha empezado, pero todavía no hay resultados publicados.' : 'El sorteo empieza el 22 de diciembre a las 9:00.')
+    : datos.completa ? 'Sorteo terminado: la lista está completa.' : sal === 13 ? `Han salido los 13 premios principales. Pedrea publicada: ${datos.pedrea} de ${P.PEDREA_TOTAL} números.`
+    : `Sorteo en marcha: han salido ${sal} de los 13 premios principales.`;
+  const viejo = datos && !ensayo && sal < 13 && Date.now() - datos.r.timestamp * 1000 > 20 * 60000;
+  $('fresco').className = fallo || viejo ? 'mal' : 'mut';
+  $('fresco').textContent = [ultima && `Última consulta correcta: ${hora(ultima)}.`, datos && !ensayo && `Resultados publicados a las ${hora(datos.r.timestamp * 1000)}.`,
+    fallo && ultima && 'La última consulta ha fallado.', viejo && 'Los datos llevan más de 20 minutos sin cambiar: mira también la web oficial.'].filter(Boolean).join(' ');
+  let b = 0, ne = 0; const ul = $('lista'); ul.textContent = '';
+  const jug = decimos.reduce((s, d) => s + d.e, 0);
+  $('hl').textContent = decimos.length ? `Tus números (${decimos.length})` : 'Tus números';
+  if (!decimos.length) ul.append(el('p', 'mut', 'Todavía no has añadido ninguno.'));
+  decimos.map(d => ({ d, p: premio(d) })).sort((x, y) => P.bruto(y.p.total, y.d.e) - P.bruto(x.p.total, x.d.e)).forEach(({ d, p }) => {
+    const br = P.bruto(p.total, d.e), nt = P.neto(p.total, d.e); b += br; ne += nt;
+    const li = el('li', p.total ? 'gana' : ''), i = el('div', 'info');
+    i.append(el('div', '', 'Juegas ' + eur(d.e)), el('div', 'mut', d.t || ''));
+    const x = el('button', 'borrar', 'Quitar'); x.setAttribute('aria-label', 'Quitar el ' + d.n);
+    x.onclick = () => { if (!confirm(`¿Quitar el ${d.n}?`)) return; decimos = decimos.filter(q => q.id !== d.id); guardar('decimos26', decimos); pintar() };
+    li.append(el('span', 'num', d.n), i, el('div', 'res', p.total ? eur(br) : !datos ? 'Pendiente' : datos.completa ? 'Sin premio' : 'Sin premio de momento'));
+    const pie = el('div', 'pie'); pie.append(el('span', '', p.partes.map(q => `${q[0]}: ${eur(P.bruto(q[1], d.e))}`).join(' · ') + (nt < br ? ` · Tras impuestos: ${eur(nt)}` : '')), x);
+    li.append(pie); ul.append(li);
+  });
+  $('tb').textContent = eur(b); $('total').className = b ? 'gana' : '';
+  $('td').textContent = `Has jugado ${eur(jug)}.` + (ne < b ? ` Tras impuestos: ${eur(ne)}.` : '');
+  document.title = (b ? eur(b) + ' · ' : '') + 'Mis décimos · Navidad 2026';
+  $('principales').replaceChildren(...P.PRINCIPALES.map(([k, nom, e]) => { const v = Number(datos?.r[k] ?? -1), li = el('li');
+    li.append(el('span', '', `${nom} (${eur(e)} al décimo)`), el('span', 'num', v >= 0 ? P.pad(v) : '—')); return li }));
+}
+
+const importe = s => { const v = Number(String(s).replace('€', '').trim().replace(',', '.')); return v > 0 && v <= 100000 ? Math.round(v * 100) / 100 : 0 };
+function anadir(arr) {
+  arr.forEach(([n, e, t]) => decimos.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), n, e, t }));
+  $('err').textContent = guardar('decimos26', decimos) ? '' : 'Este navegador no deja guardar datos: perderás la lista al cerrar.';
+  pintar(); avisar();
+}
+$('f').onsubmit = ev => { ev.preventDefault(); const e = importe($('e').value);
+  if (!/^\d{5}$/.test($('n').value)) return $('err').textContent = 'El número debe tener cinco cifras.';
+  if (!e) return $('err').textContent = 'Escribe una cantidad en euros, por ejemplo 20 o 2,50.';
+  anadir([[$('n').value, e, $('t').value.trim()]]); $('n').value = $('t').value = ''; $('e').value = '20'; $('n').focus() };
+$('pegar').onclick = () => { const ok = [], mal = [];
+  $('varios').value.split('\n').map(s => s.trim()).filter(Boolean).forEach(s => { const m = s.match(/^(\d{5})(?:[\s;]+(\d+(?:[.,]\d{1,2})?)\s*€?(?=\s|;|$))?[\s;]*(.*)$/), e = m && importe(m[2] || 20); e ? ok.push([m[1], e, m[3].slice(0, 60)]) : mal.push(s) });
+  if (ok.length) anadir(ok); $('varios').value = mal.join('\n');
+  $('cop').textContent = `Añadidos: ${ok.length}.` + (mal.length ? ` No he entendido ${mal.length}; siguen en el cuadro.` : '') };
+$('copiar').onclick = async () => { const s = decimos.map(d => `${d.n} ${String(d.e).replace('.', ',')} ${d.t}`.trim()).join('\n');
+  try { await navigator.clipboard.writeText(s); $('cop').textContent = 'Copiado. Pégalo en este mismo cuadro en el otro dispositivo.' } catch { $('varios').value = s; $('cop').textContent = 'Copia la lista del cuadro.' } };
+$('avisos').onclick = async () => {
+  try { audio ??= new (window.AudioContext || webkitAudioContext)(); audio.resume() } catch {}
+  let per = 'no'; if ('Notification' in window) per = await Notification.requestPermission();
+  despierta(); notificar('Avisos activados', 'Así te llegará cuando toque algo.', 'prueba');
+  $('avisos').textContent = 'Probar aviso';
+  $('avtxt').textContent = (per === 'granted' ? 'Avisos activados, con sonido.' : 'Solo sonarán en esta página: el navegador no permite notificaciones. En iPhone, añade antes la web a la pantalla de inicio.') + ' Deja la página abierta durante el sorteo.' };
+$('ya').onclick = actualizar;
+$('probar').onclick = () => { ensayo = true; datos = null; ultima = 0; scrollTo(0, 0); pintar(); actualizar() };
+$('salir').onclick = () => { ensayo = false; datos = null; ultima = 0; pintar(); actualizar() };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { despierta(); actualizar() } });
+if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker?.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => sw = r).catch(() => {});
+pintar(); actualizar(); setInterval(actualizar, 60000);
+</script></body></html>
