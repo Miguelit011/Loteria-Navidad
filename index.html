@@ -3,40 +3,118 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mis décimos · Navidad 2026</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#14532f">
+<meta name="theme-color" content="#8e0e18">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>
-:root{color-scheme:light dark;--bg:#f3f6f1;--card:#fff;--ink:#17251c;--mut:#566459;--line:#cfd9cf;--verde:#14532f;--sobre:#fff;--oro:#fbe7a8;--oroink:#4a3500;--mal:#a12a1c}
-@media(prefers-color-scheme:dark){:root{--bg:#101812;--card:#19241c;--ink:#e9f0e8;--mut:#a3b3a6;--line:#33443a;--verde:#8fd3a5;--sobre:#0c1a11;--oro:#4b3a0b;--oroink:#ffe59a;--mal:#ff9d8d}}
+:root{color-scheme:light dark;
+--bg:#f6eedc;--card:#fffaf0;--ink:#2b1a12;--mut:#6b5644;--line:#e2cfa5;--borde:#a48654;
+--titulo:#8e0e18;--acento:#a3121c;--oro:#d9a92e;--mal:#a12a1c}
+@media(prefers-color-scheme:dark){:root{--bg:#190c0b;--card:#2a1714;--ink:#f6ead8;--mut:#ccb69c;--line:#4e322a;--borde:#8a6a55;--titulo:#f2c85b;--acento:#f2c85b;--mal:#ff9d8d}}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{max-width:680px;margin:auto;padding:24px 16px 64px}
-h1{font-size:1.6rem;line-height:1.2;margin:0 0 4px}h2{font-size:1.1rem;margin:32px 0 8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,.num,.serif{font-family:"Bodoni 72",Didot,"Playfair Display",Georgia,"Times New Roman",serif}
+main{max-width:680px;margin:auto;padding:20px 16px 40px}
 p{margin:0 0 8px}.mut{color:var(--mut);font-size:.9rem}.mal{color:var(--mal)}
-.num{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.06em}
-#total{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
-#total strong{display:block;font-size:2.2rem;line-height:1.15;font-variant-numeric:tabular-nums}
-#total.gana{background:var(--oro);color:var(--oroink);border-color:transparent}#total.gana .mut{color:inherit}
-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}form .ancho{grid-column:1/-1}
-label{display:block;font-size:.9rem;font-weight:600}
-input,textarea{width:100%;margin-top:4px;padding:11px 12px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--mut);border-radius:8px}
-#n{font-size:1.4rem;padding:6px 12px}
-button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--verde);background:transparent;color:var(--verde);cursor:pointer}
-button.pri{background:var(--verde);color:var(--sobre)}
-:focus-visible{outline:3px solid #d99a00;outline-offset:2px}
+.num{font-variant-numeric:lining-nums tabular-nums;letter-spacing:.06em}
+a{color:inherit}
+:focus-visible{outline:3px solid #e0a800;outline-offset:2px}
+
+/* Cabecera */
+.cab{position:relative;overflow:hidden;text-align:center;color:#f7e09a;padding:26px 16px 46px;
+ background:radial-gradient(ellipse at 50% 0%,#c41d2a 0%,#8e0e18 48%,#4e060c 100%);border-bottom:3px solid #d9a92e}
+.cab::before{content:"";position:absolute;inset:-180px 0 0;pointer-events:none;
+ background-image:radial-gradient(2px 2px at 20px 30px,#fffc,transparent),radial-gradient(1.5px 1.5px at 90px 120px,#fffa,transparent),
+ radial-gradient(2.5px 2.5px at 150px 60px,#fff9,transparent),radial-gradient(1.5px 1.5px at 200px 150px,#fffb,transparent),radial-gradient(2px 2px at 120px 170px,#fff8,transparent);
+ background-size:220px 180px;animation:nieve 14s linear infinite}
+@keyframes nieve{to{transform:translateY(180px)}}
+.cab>*{position:relative}
+.bombo{width:78px;height:78px;color:#f2c85b;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.bombo .jaula{transform-origin:60px 50px;animation:girar 9s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.sup{font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin:6px 0 4px;color:#f7e09a}
+.cab h1{font-size:clamp(2.1rem,8vw,3rem);line-height:1.05;margin:0;color:#ffe7a0;font-weight:700;text-shadow:0 2px 0 #4e060c,0 0 26px rgba(255,210,110,.4)}
+.adorno{margin:8px auto 0;color:#d9a92e;letter-spacing:.4em;font-size:.8rem}
+.fecha{font-family:Georgia,serif;font-style:italic;margin:2px 0 0;color:#f3d999}
+.luces{position:absolute;left:0;right:0;bottom:6px;height:18px;
+ background:radial-gradient(circle,#ffd65a 0 4px,transparent 5px) 0 50%/72px 18px repeat-x,
+ radial-gradient(circle,#ff6b6b 0 4px,transparent 5px) 24px 50%/72px 18px repeat-x,
+ radial-gradient(circle,#8ee39d 0 4px,transparent 5px) 48px 50%/72px 18px repeat-x,
+ linear-gradient(transparent 4px,#2d3b23 4px 6px,transparent 6px);animation:brillo 1.6s ease-in-out infinite alternate}
+@keyframes brillo{from{filter:brightness(.75)}to{filter:brightness(1.3) drop-shadow(0 0 4px #ffd65a)}}
+
+#estado{font-weight:600}
+/* Total */
+#total{position:relative;overflow:hidden;text-align:center;margin:16px 0;padding:18px 16px;border-radius:14px;color:#fff3d6;
+ background:linear-gradient(160deg,#a3121c,#6e0911);border:2px solid #d9a92e;
+ box-shadow:inset 0 0 0 4px #7d0c15,inset 0 0 0 5px rgba(247,224,154,.55),0 10px 24px -12px rgba(80,0,0,.6)}
+#tt{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#f7e09a}
+#total strong{display:block;font-family:"Bodoni 72",Didot,Georgia,serif;font-size:2.8rem;line-height:1.15;margin:4px 0;color:#ffd86b;font-variant-numeric:tabular-nums}
+#total .mut{color:#f3dcc0}
+#total.gana{color:#4a1a06;border-color:#a3121c;background:linear-gradient(160deg,#fcebb0,#e5b744 55%,#f7dd8e);
+ box-shadow:inset 0 0 0 4px #f4d579,inset 0 0 0 5px #a3121c,0 0 0 4px rgba(242,196,63,.35),0 12px 26px -12px rgba(120,70,0,.7)}
+#total.gana strong{color:#8e0e18}#total.gana #tt,#total.gana .mut{color:#5a2608}
+#total.gana::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-100%);animation:brilla 3.5s ease-in-out infinite}
+@keyframes brilla{60%,to{transform:translateX(100%)}}
+
+/* Botones y formulario */
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--acento);background:transparent;color:var(--acento);cursor:pointer;transition:transform .1s,box-shadow .2s}
+button:hover{box-shadow:0 0 0 3px rgba(217,169,46,.35)}button:active{transform:translateY(1px)}
+button.pri{background:linear-gradient(180deg,#c21b27,#8e0e18);border-color:#d9a92e;color:#fff6dc}
 .fila{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+h2{display:flex;align-items:center;gap:10px;font-size:1.4rem;margin:36px 0 12px;color:var(--titulo)}
+h2::before{content:"✦";color:var(--oro);font-size:.8em}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--oro),transparent)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--card);border:1px dashed var(--borde);border-radius:14px;padding:16px}
+form .ancho{grid-column:1/-1}
+label{display:block;font-size:.9rem;font-weight:600}
+input,textarea{width:100%;margin-top:4px;padding:11px 12px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--borde);border-radius:8px}
+#n{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:1.7rem;font-weight:700;letter-spacing:.18em;padding:4px 12px;color:var(--titulo)}
+details{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+details[open]{padding-bottom:8px}
+summary{cursor:pointer;padding:12px 0;font-weight:600}
+
+/* Décimos */
 ul{list-style:none;margin:0;padding:0}
-#lista li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 8px 12px 16px;margin-bottom:8px}
-#lista li.gana{background:var(--oro);color:var(--oroink);border-color:transparent}#lista li.gana .mut,#lista li.gana button{color:inherit}
-#lista .num{font-size:1.8rem;line-height:1.2}.info{flex:1;min-width:90px;overflow-wrap:anywhere}.res{text-align:right;font-weight:600}
-.borrar{border:0;padding:8px;min-width:44px;font-weight:400}.pie{flex-basis:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.9rem}
-#principales li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
-summary{cursor:pointer;padding:10px 0;font-weight:600}
-#ensayo{background:var(--verde);color:var(--sobre);padding:10px 16px;text-align:center}#ensayo button{color:inherit;border-color:currentColor;margin-left:8px}
+#lista li{--mut:#6f5640;--acento:#8e0e18;--mal:#a12a1c;position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-bottom:14px;padding:12px 14px 12px 36px;border-radius:8px;color:#3b2414;
+ background:repeating-linear-gradient(45deg,rgba(150,100,30,.07) 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,rgba(150,100,30,.07) 0 1px,transparent 1px 7px),linear-gradient(135deg,#fdf6e3,#f2e3bd);
+ border:1px solid #c9ad72;box-shadow:inset 0 0 0 4px #fbf2dc,inset 0 0 0 5px rgba(163,18,28,.35),0 8px 16px -10px rgba(70,30,0,.55)}
+#lista li::before{content:"Sorteo Extraordinario de Navidad · 22 de diciembre de 2026";order:-1;flex-basis:100%;font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8e0e18;border-bottom:1px solid rgba(163,18,28,.25);padding-bottom:6px;margin-bottom:2px}
+#lista li::after{content:"";position:absolute;left:14px;top:10px;bottom:10px;width:8px;background:radial-gradient(circle,var(--bg) 0 2.5px,transparent 3px) center top/8px 10px repeat-y}
+#lista .num{font-size:2.3rem;font-weight:700;line-height:1.1;letter-spacing:.1em;color:#8e0e18;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.info{flex:1;min-width:90px;overflow-wrap:anywhere}
+.res{text-align:right;font-weight:700;font-family:Georgia,serif}
+.pie{flex-basis:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.9rem;border-top:1px dashed rgba(110,70,30,.3);margin-top:4px;padding-top:4px}
+.borrar{border:0;padding:8px;min-width:44px;font-weight:400}
+#lista li.gana{border-color:#b8860b;background:repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 1px,transparent 1px 7px),linear-gradient(135deg,#fdeeb5,#eec457 55%,#f9e3a0);
+ box-shadow:inset 0 0 0 4px #faeab2,inset 0 0 0 5px #a3121c,0 0 0 3px rgba(242,196,63,.4),0 10px 22px -10px rgba(120,70,0,.7)}
+#lista li.gana .res{color:#a3121c;border:3px double #a3121c;border-radius:6px;padding:2px 10px;transform:rotate(-4deg);background:rgba(255,248,225,.55);font-size:1.1rem}
+#lista li.gana .res::before{content:"¡Premiado!";display:block;font-family:system-ui,sans-serif;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase}
+#lista>p{background:var(--card);border:1px dashed var(--borde);border-radius:10px;padding:14px 16px;text-align:center}
+
+/* Premios principales */
+#principales{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+#principales li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dashed var(--line);padding:8px 0}
+#principales li:last-child{border:0}
+#principales .num{flex:none;min-width:5.8em;text-align:center;padding:3px 12px;border-radius:999px;font-weight:700;color:#3b2414;
+ background:radial-gradient(circle at 35% 30%,#fffbe9 0,#f1dca4 45%,#c9a15a 100%);box-shadow:inset 0 -2px 3px rgba(90,50,0,.35),0 1px 2px rgba(0,0,0,.25)}
+#principales li:first-child{font-weight:700;font-size:1.08rem;color:var(--titulo)}
+#principales li:first-child .num{font-size:1.15rem;background:radial-gradient(circle at 35% 30%,#fff6c8,#f2c43f 50%,#b9860f)}
+
+#ensayo{background:repeating-linear-gradient(135deg,#14532f 0 14px,#18603a 14px 28px);color:#fff6dc;padding:10px 16px;text-align:center}
+#ensayo button{color:inherit;border-color:currentColor;margin-left:8px}
+.pie-web{text-align:center;padding:8px 16px 40px;color:var(--titulo);font-family:Georgia,serif;font-style:italic;font-size:1.1rem}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="ensayo" hidden>Ensayo con el sorteo de 2025. Estos premios no son reales. <button id="salir">Salir</button></div>
+<header class="cab">
+<svg class="bombo" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M42 84 34 110M78 84l8 26M24 110h72"/><g class="jaula"><circle cx="60" cy="50" r="38"/><ellipse cx="60" cy="50" rx="15" ry="38"/><ellipse cx="60" cy="50" rx="30" ry="38"/><ellipse cx="60" cy="50" rx="38" ry="13"/></g></g><g fill="#fff3d0"><circle cx="50" cy="70" r="5"/><circle cx="62" cy="74" r="5"/><circle cx="73" cy="67" r="5"/><circle cx="56" cy="62" r="4.5"/></g><circle cx="60" cy="50" r="4" fill="currentColor"/></svg>
+<p class="sup">Sorteo Extraordinario de Navidad</p>
+<h1>Mis décimos</h1>
+<p class="adorno" aria-hidden="true">✦ ✦ ✦</p>
+<p class="fecha">22 de diciembre de 2026</p>
+<div class="luces" aria-hidden="true"></div>
+</header>
 <main>
-<h1>Mis décimos de Navidad</h1>
 <p id="estado" role="status">Consultando resultados…</p><p id="fresco" class="mut"></p>
 <section id="total" aria-live="polite"><span id="tt">Llevas ganado</span><strong id="tb">0 €</strong><span id="td" class="mut"></span></section>
 <div class="fila"><button id="avisos" class="pri">Activar avisos</button><button id="ya">Comprobar ahora</button></div>
@@ -59,7 +137,9 @@ summary{cursor:pointer;padding:10px 0;font-weight:600}
 <p class="mut">Los resultados salen de RTVE a través del proyecto NumerosLoteriaNavidad y pueden tardar varios minutos. Para cobrar solo vale la lista oficial: confirma cualquier premio en <a href="https://www.loteriasyapuestas.es" style="color:inherit">loteriasyapuestas.es</a>. Tus números se guardan solo en este navegador.</p>
 <div class="fila"><button id="probar">Ensayar con el sorteo de 2025</button></div>
 </main>
+<footer class="pie-web">¡Mucha suerte y feliz Navidad!</footer>
 <script src="premios.js"></script>
+<script src="mis-decimos.js"></script>
 <script>
 const P = Premios, $ = id => document.getElementById(id), ANIO = 2026, INICIO = Date.parse('2026-12-22T09:00:00+01:00');
 const RAW = 'https://raw.githubusercontent.com/pclemente/NumerosLoteriaNavidad/';
@@ -70,6 +150,13 @@ const hora = t => new Date(t).toLocaleTimeString('es-ES', { hour: '2-digit', min
 function leer(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }
 function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true } catch { return false } }
 let decimos = leer('decimos26', []), avisado = leer('avisado26', {}), datos = null, fallo = false, ultima = 0, ensayo = false, ocupado = false, audio, sw;
+// mis-decimos.js es opcional y solo existe en local (no se sube a GitHub).
+// Si está, sus décimos van primero, no se repiten con los de este navegador y se copian a él.
+// Si no está, los que se copiaron antes siguen aquí como décimos normales: nunca se pierden.
+const FIJOS = (window.MIS_DECIMOS || []).filter(([n, e]) => /^\d{5}$/.test(n) && e > 0).map(([n, e, t = '']) => ({ id: `fijo:${n}:${e}:${t}`, n, e, t, fijo: true }));
+const igual = (a, b) => a.n === b.n && a.e === b.e && (a.t || '') === (b.t || '');
+decimos = decimos.filter(d => { const f = FIJOS.find(f => igual(f, d)); if (f) avisado[f.id] = Math.max(avisado[f.id] || 0, avisado[d.id] || 0); return !f }).map(({ fijo, ...d }) => d);
+if (FIJOS.length) { decimos.unshift(...FIJOS); guardar('decimos26', decimos) }
 
 async function json(u) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
@@ -147,7 +234,7 @@ function pintar() {
     const x = el('button', 'borrar', 'Quitar'); x.setAttribute('aria-label', 'Quitar el ' + d.n);
     x.onclick = () => { if (!confirm(`¿Quitar el ${d.n}?`)) return; decimos = decimos.filter(q => q.id !== d.id); guardar('decimos26', decimos); pintar() };
     li.append(el('span', 'num', d.n), i, el('div', 'res', p.total ? eur(br) : !datos ? 'Pendiente' : datos.completa ? 'Sin premio' : 'Sin premio de momento'));
-    const pie = el('div', 'pie'); pie.append(el('span', '', p.partes.map(q => `${q[0]}: ${eur(P.bruto(q[1], d.e))}`).join(' · ') + (nt < br ? ` · Tras impuestos: ${eur(nt)}` : '')), x);
+    const pie = el('div', 'pie'); pie.append(el('span', '', p.partes.map(q => `${q[0]}: ${eur(P.bruto(q[1], d.e))}`).join(' · ') + (nt < br ? ` · Tras impuestos: ${eur(nt)}` : '')), d.fijo ? el('span', 'mut', 'Guardado en la web') : x);
     li.append(pie); ul.append(li);
   });
   $('tb').textContent = eur(b); $('total').className = b ? 'gana' : '';
