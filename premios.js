@@ -36,10 +36,30 @@
     return c;
   }
 
-  function pedreaContada(resumen, lista) {
-    let t = 0;
-    for (const k in lista) if (/^\d{1,5}$/.test(k) && Number(lista[k]) / 10 - calcular(k, resumen).total === 100) t++;
-    return t;
+  // Números de la pedrea: los de la lista que cobran 100 € más de lo que explican los principales.
+  function pedrea(resumen, lista) {
+    const out = [];
+    for (const k in lista) if (/^\d{1,5}$/.test(k) && Number(lista[k]) / 10 - calcular(k, resumen).total === 100) out.push(Number(k));
+    return out.sort((a, b) => a - b);
+  }
+  const pedreaContada = (resumen, lista) => pedrea(resumen, lista).length;
+
+  // Premios que se derivan de los principales, agrupados para mostrarlos. bolas es null si aún no ha salido.
+  function secundarios(r) {
+    const v = k => { const p = Number(r[k] ?? -1); return p >= 0 ? pad(p) : null };
+    const grupos = [['numero1', 'Del Gordo'], ['numero2', 'Del segundo premio'], ['numero3', 'Del tercer premio']].map(([k, titulo]) => {
+      const s = v(k), n = Number(s), c = s && s.slice(0, 3);
+      const filas = [
+        { titulo: 'Número anterior y posterior', que: s ? `Aproximaciones al ${s}` : 'Aproximaciones', euros: APROX[k], bolas: s && [pad((n + 99999) % 100000), pad((n + 1) % 100000)] },
+        { titulo: 'Misma centena', que: s ? `Del ${c}00 al ${c}99, menos el premiado` : 'Los 99 números de su centena', euros: 100, bolas: s && [c + '··'] },
+        { titulo: 'Mismas dos últimas cifras', que: s ? `Terminados en ${s.slice(3)}, menos el premiado` : 'Los 999 con sus dos últimas cifras', euros: 100, bolas: s && ['···' + s.slice(3)] },
+      ];
+      if (k === 'numero1') filas.push({ titulo: 'Reintegro', que: s ? `Terminados en ${s.slice(4)}, menos el Gordo: recuperas lo jugado` : 'Los 9999 con su última cifra: recuperas lo jugado', euros: 20, bolas: s && ['····' + s.slice(4)] });
+      return { titulo, filas };
+    });
+    const c4 = ['numero4', 'numero5'].map(v);
+    grupos.push({ titulo: 'De los cuartos premios', filas: [{ titulo: 'Misma centena', que: c4.some(Boolean) ? 'Cada centena, menos el premiado: ' + c4.map(s => s ? `del ${s.slice(0, 3)}00 al ${s.slice(0, 3)}99` : 'pendiente').join(' y ') : 'Los 99 números de la centena de cada cuarto premio', euros: 100, bolas: c4.some(Boolean) && c4.map(s => s ? s.slice(0, 3) + '··' : '—') }] });
+    return grupos;
   }
   const principalesSalidos = r => PRINCIPALES.filter(([k]) => Number(r[k] ?? -1) >= 0).length;
   // El estado «terminado» de la fuente no basta: en 2025 su lista final se dejó un número de la pedrea.
@@ -49,5 +69,5 @@
   const bruto = (premio, jugado) => premio * jugado / 20;
   const neto = (premio, jugado) => (premio - Math.max(0, premio - 40000) * 0.2) * jugado / 20;
 
-  g.Premios = { PRINCIPALES, PEDREA_TOTAL, pad, calcular, comprobar, pedreaContada, principalesSalidos, completa, bruto, neto };
+  g.Premios = { PRINCIPALES, PEDREA_TOTAL, pad, calcular, comprobar, pedrea, pedreaContada, secundarios, principalesSalidos, completa, bruto, neto };
 })(typeof window === 'undefined' ? module.exports : window);

@@ -95,11 +95,22 @@ ul{list-style:none;margin:0;padding:0}
 #principales{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
 #principales li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dashed var(--line);padding:8px 0}
 #principales li:last-child{border:0}
-#principales .num{flex:none;min-width:5.8em;text-align:center;padding:3px 12px;border-radius:999px;font-weight:700;color:#3b2414;
- background:radial-gradient(circle at 35% 30%,#fffbe9 0,#f1dca4 45%,#c9a15a 100%);box-shadow:inset 0 -2px 3px rgba(90,50,0,.35),0 1px 2px rgba(0,0,0,.25)}
 #principales li:first-child{font-weight:700;font-size:1.08rem;color:var(--titulo)}
 #principales li:first-child .num{font-size:1.15rem;background:radial-gradient(circle at 35% 30%,#fff6c8,#f2c43f 50%,#b9860f)}
 
+#otros{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px 4px;margin-top:8px}
+#otros li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dashed var(--line);padding:8px 0}
+#otros li:last-child{border:0}
+#otros li.grupo{border-bottom:1px solid var(--oro);padding:16px 0 4px;font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;font-size:1.1rem;color:var(--titulo)}
+#otros .que{display:block;font-size:.85rem;color:var(--mut);overflow-wrap:anywhere}
+#otros .euros{font-weight:700;white-space:nowrap}
+.bolas{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;flex:none;max-width:55%}
+#principales .num,.bolas .num{flex:none;min-width:5.8em;text-align:center;padding:3px 12px;border-radius:999px;font-weight:700;color:#3b2414;
+ background:radial-gradient(circle at 35% 30%,#fffbe9 0,#f1dca4 45%,#c9a15a 100%);box-shadow:inset 0 -2px 3px rgba(90,50,0,.35),0 1px 2px rgba(0,0,0,.25)}
+#dpedrea{margin-top:12px}
+.pedrea{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.6em,1fr));gap:6px;max-height:340px;overflow:auto;padding:2px 2px 8px}
+.pedrea li{text-align:center;padding:2px 0;border-radius:999px;font-size:.95rem;color:#3b2414;background:#f6e9c6}
+.pedrea li.mio{background:linear-gradient(#ffe48a,#e5b744);font-weight:700;outline:2px solid #a3121c}
 #ensayo{background:repeating-linear-gradient(135deg,#14532f 0 14px,#18603a 14px 28px);color:#fff6dc;padding:10px 16px;text-align:center}
 #ensayo button{color:inherit;border-color:currentColor;margin-left:8px}
 .pie-web{text-align:center;padding:8px 16px 40px;color:var(--titulo);font-family:Georgia,serif;font-style:italic;font-size:1.1rem}
@@ -133,6 +144,11 @@ ul{list-style:none;margin:0;padding:0}
 
 <h2 id="hl">Tus números</h2><ul id="lista"></ul>
 <h2>Premios principales</h2><ul id="principales"></ul>
+<h2>Resto de premios</h2>
+<p class="mut">Importes por décimo de 20 €. Un mismo número puede cobrar varios a la vez: por ejemplo, centena y reintegro.</p>
+<ul id="otros"></ul>
+<details id="dpedrea"><summary id="spedrea">Pedrea: 1794 números de 100 € al décimo</summary>
+<p id="tpedrea" class="mut"></p><ul id="pedrea" class="pedrea"></ul></details>
 <h2>Sobre los datos</h2>
 <p class="mut">Los resultados salen de RTVE a través del proyecto NumerosLoteriaNavidad y pueden tardar varios minutos. Para cobrar solo vale la lista oficial: confirma cualquier premio en <a href="https://www.loteriasyapuestas.es" style="color:inherit">loteriasyapuestas.es</a>. Tus números se guardan solo en este navegador.</p>
 <div class="fila"><button id="probar">Ensayar con el sorteo de 2025</button></div>
@@ -242,6 +258,32 @@ function pintar() {
   document.title = (b ? eur(b) + ' · ' : '') + 'Mis décimos · Navidad 2026';
   $('principales').replaceChildren(...P.PRINCIPALES.map(([k, nom, e]) => { const v = Number(datos?.r[k] ?? -1), li = el('li');
     li.append(el('span', '', `${nom} (${eur(e)} al décimo)`), el('span', 'num', v >= 0 ? P.pad(v) : '—')); return li }));
+  pintarOtros();
+}
+function pintarOtros() {
+  const filas = [];
+  for (const g of P.secundarios(datos?.r || {})) {
+    filas.push(el('li', 'grupo', g.titulo));
+    for (const f of g.filas) {
+      const li = el('li'), a = el('div'), b = el('div', 'bolas'), q = el('span', 'que', f.que + ' · ');
+      q.append(el('span', 'euros', eur(f.euros) + ' al décimo'));
+      a.append(el('strong', '', f.titulo), q);
+      (f.bolas || ['—']).forEach(x => b.append(el('span', 'num', x)));
+      li.append(a, b); filas.push(li);
+    }
+  }
+  $('otros').replaceChildren(...filas);
+  const ped = datos ? P.pedrea(datos.r, datos.l) : [], mios = new Set(decimos.map(d => Number(d.n)));
+  const tengo = ped.filter(n => mios.has(n)).map(P.pad);
+  $('spedrea').textContent = `Pedrea: ${P.PEDREA_TOTAL} números de 100 € al décimo` + (datos ? ` (publicados ${ped.length})` : '');
+  $('tpedrea').textContent = !datos ? 'Aparecerán aquí según se vayan publicando.' : !ped.length ? 'Todavía no se ha publicado ninguno.'
+    : tengo.length ? (tengo.length === 1 ? `Tienes uno: ${tengo[0]}. Va resaltado.` : `Tienes ${tengo.length}: ${tengo.join(', ')}. Van resaltados.`) : 'Ninguno de tus números está en la pedrea de momento.';
+  // Solo se dibuja la lista entera cuando está abierta y ha cambiado.
+  const clave = ped.join() + '|' + [...mios].join();
+  if ($('dpedrea').open && $('pedrea').dataset.clave !== clave) {
+    $('pedrea').replaceChildren(...ped.map(n => el('li', 'num' + (mios.has(n) ? ' mio' : ''), P.pad(n))));
+    $('pedrea').dataset.clave = clave;
+  }
 }
 
 const importe = s => { const v = Number(String(s).replace('€', '').trim().replace(',', '.')); return v > 0 && v <= 100000 ? Math.round(v * 100) / 100 : 0 };
@@ -267,6 +309,7 @@ $('avisos').onclick = async () => {
   $('avisos').textContent = 'Probar aviso';
   $('avtxt').textContent = (per === 'granted' ? 'Avisos activados, con sonido.' : 'Solo sonarán en esta página: el navegador no permite notificaciones. En iPhone, añade antes la web a la pantalla de inicio.') + ' Deja la página abierta durante el sorteo.' };
 $('ya').onclick = actualizar;
+$('dpedrea').ontoggle = pintarOtros;
 $('probar').onclick = () => { ensayo = true; datos = null; ultima = 0; scrollTo(0, 0); pintar(); actualizar() };
 $('salir').onclick = () => { ensayo = false; datos = null; ultima = 0; pintar(); actualizar() };
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { despierta(); actualizar() } });
